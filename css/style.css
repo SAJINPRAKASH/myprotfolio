@@ -1,0 +1,167 @@
+:root {
+    --primary-red: #ea1d24; /* Match the vibrant red in the reference */
+    --text-white: #ffffff;
+    --text-grey: #a0a0a0;
+    --bg-black: #050505;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: default; /* Optional custom cursor logic could go here */
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-black);
+    color: var(--text-white);
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden; /* Editorial style often fixes the viewport */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Background Layer */
+.background-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    opacity: 0.4; /* Dim the background to let text pop */
+    filter: grayscale(100%) contrast(1.2);
+    pointer-events: none;
+}
+
+.background-layer img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Main Container */
+main {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+}
+
+/* Header & Footer Layout */
+.top-bar, .bottom-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-grey);
+    z-index: 20;
+}
+
+.top-bar {
+    margin-bottom: auto; /* Pushes content down */
+}
+
+.bottom-bar {
+    margin-top: auto; /* Pushes content up */
+    align-items: flex-end;
+}
+
+.left-info p {
+    max-width: 300px;
+    font-size: 0.75rem;
+    text-transform: none;
+    margin-bottom: 2rem;
+    line-height: 1.4;
+    color: #ccc;
+}
+
+.links a {
+    display: inline-block;
+    margin-right: 2rem;
+    color: var(--text-white);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Hero Section Construction */
+.hero {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none; /* Let clicks pass through if needed */
+}
+
+/* The Huge Text */
+.giant-text {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(8rem, 25vw, 30rem);
+    color: var(--primary-red);
+    line-height: 0.8;
+    position: absolute;
+    z-index: 1; /* Behind the model */
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+}
+
+/* Model Image Container */
+.model-container {
+    position: relative;
+    z-index: 2; /* In front of text */
+    height: 70vh; /* Adjust based on screen */
+    aspect-ratio: 0.8; /* Portrait ratio */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    /* Since we don't have a transparent PNG, we use a mix-blend-mode trick 
+       OR we make the image container smaller and centered so the text bleeds out. 
+       The reference shows the text spanning the whole width.
+       The model image in center blocks the middle of the text.
+    */
+    /* Simple centered box look */
+    /* border: 1px solid rgba(255,255,255,0.1); */
+}
+
+.model-image {
+    height: 100%;
+    width: auto;
+    object-fit: cover;
+    /* Optional: shadow to separate from text if it flat */
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    
+    /* If the user wants the text visible THROUGH the image (overlay effect) */
+    /* mix-blend-mode: hard-light; */ 
+    /* But for the prompt "exact same", the model is opaque. */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .giant-text {
+        font-size: 25vw;
+    }
+    
+    .model-container {
+        height: 50vh;
+    }
+
+    .bottom-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+}
