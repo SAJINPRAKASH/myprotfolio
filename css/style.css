@@ -1,5 +1,6 @@
 :root {
-    --primary-red: #ea1d24; /* Match the vibrant red in the reference */
+    --primary-red: #ea1d24;
+    /* Match the vibrant red in the reference */
     --text-white: #ffffff;
     --text-grey: #a0a0a0;
     --bg-black: #050505;
@@ -9,30 +10,31 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    cursor: default; /* Optional custom cursor logic could go here */
+    cursor: default;
+    /* Optional custom cursor logic could go here */
 }
 
 body {
     font-family: 'Inter', sans-serif;
     background-color: var(--bg-black);
     color: var(--text-white);
-    height: 100vh;
+    min-height: 100vh;
     width: 100vw;
-    overflow: hidden; /* Editorial style often fixes the viewport */
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    overflow-x: hidden;
+    overflow-y: auto;
+    /* Enable vertical scrolling */
 }
 
-/* Background Layer */
+/* Background Layer Fixed */
 .background-layer {
-    position: absolute;
+    position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
     z-index: 0;
-    opacity: 0.4; /* Dim the background to let text pop */
+    opacity: 0.4;
+    /* Dim the background to let text pop */
     filter: grayscale(100%) contrast(1.2);
     pointer-events: none;
 }
@@ -48,14 +50,44 @@ main {
     position: relative;
     z-index: 10;
     width: 100%;
-    height: 100%;
+}
+
+/* Top bar fixed */
+.top-bar.fixed-top {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1.5rem;
+    pointer-events: none;
+    /* Let clicks pass through */
+    z-index: 100;
+}
+
+/* Sections */
+section {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    /* Full viewport height for each section */
     display: flex;
     flex-direction: column;
+    padding: 0;
+    /* Remove padding from section to let children handle it or full bleed */
+    box-sizing: border-box;
+}
+
+/* Add padding back to specific children that need it */
+.top-bar,
+.bottom-bar,
+.hero-content,
+.about-content {
     padding: 1.5rem;
 }
 
 /* Header & Footer Layout */
-.top-bar, .bottom-bar {
+.top-bar,
+.bottom-bar {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
@@ -67,11 +99,13 @@ main {
 }
 
 .top-bar {
-    margin-bottom: auto; /* Pushes content down */
+    margin-bottom: auto;
+    /* Pushes content down */
 }
 
 .bottom-bar {
-    margin-top: auto; /* Pushes content up */
+    margin-top: auto;
+    /* Pushes content up */
     align-items: flex-end;
 }
 
@@ -90,19 +124,35 @@ main {
     color: var(--text-white);
     text-decoration: none;
     font-weight: 600;
+    transition: color 0.3s ease;
+    /* Smooth transition */
 }
 
-/* Hero Section Construction */
-.hero {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+.links a:hover {
+    color: var(--primary-red);
+    /* Change color on hover */
+}
+
+/* Hero Specifics */
+.hero-section {
+    justify-content: center;
+    align-items: center;
+}
+
+/* Hero Content Wrapper to hold text and image centered */
+.hero-content {
+    position: relative;
     width: 100%;
+    height: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
-    pointer-events: none; /* Let clicks pass through if needed */
+    flex: 1;
+}
+
+.hero-footer {
+    width: 100%;
+    margin-top: auto;
 }
 
 /* The Huge Text */
@@ -112,22 +162,35 @@ main {
     color: var(--primary-red);
     line-height: 0.8;
     position: absolute;
-    z-index: 1; /* Behind the model */
+    z-index: 1;
+    /* Behind the model */
     white-space: nowrap;
     text-transform: uppercase;
     letter-spacing: -0.02em;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 100%;
+    /* Ensure it spans if needed, though absolute handles position */
+    pointer-events: none;
+    /* Ensure it doesn't block clicks */
 }
 
 /* Model Image Container */
 .model-container {
     position: relative;
-    z-index: 2; /* In front of text */
-    height: 70vh; /* Adjust based on screen */
-    aspect-ratio: 0.8; /* Portrait ratio */
+    z-index: 2;
+    /* In front of text */
+    height: 70vh;
+    /* Adjust based on screen */
+    aspect-ratio: 0.8;
+    /* Portrait ratio */
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
     display: flex;
     justify-content: center;
     align-items: center;
-    
+
     /* Since we don't have a transparent PNG, we use a mix-blend-mode trick 
        OR we make the image container smaller and centered so the text bleeds out. 
        The reference shows the text spanning the whole width.
@@ -142,10 +205,10 @@ main {
     width: auto;
     object-fit: cover;
     /* Optional: shadow to separate from text if it flat */
-    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-    
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+
     /* If the user wants the text visible THROUGH the image (overlay effect) */
-    /* mix-blend-mode: hard-light; */ 
+    /* mix-blend-mode: hard-light; */
     /* But for the prompt "exact same", the model is opaque. */
 }
 
@@ -154,7 +217,7 @@ main {
     .giant-text {
         font-size: 25vw;
     }
-    
+
     .model-container {
         height: 50vh;
     }
@@ -163,5 +226,158 @@ main {
         flex-direction: column;
         align-items: flex-start;
         gap: 1rem;
+    }
+}
+
+/* --- About Section Styles --- */
+
+.about-section {
+    /* Inherits section properties: min-height 100vh */
+    justify-content: center;
+    background-color: var(--bg-black);
+    /* Solid black background to hide texture */
+    position: relative;
+    z-index: 20;
+    /* Ensure it sits on top if needed, though main is already 10 */
+}
+
+.about-page {
+    background-color: var(--bg-black);
+    /* Remove the fixed height restriction for scrolling if text is long, 
+       but for this specific design (poster style), we try to keep it fixed. */
+    overflow: hidden;
+}
+
+.about-main {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding: 2rem 3rem;
+}
+
+.about-content {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 1rem;
+}
+
+/* Left Column: Text */
+.about-text-col {
+    flex: 1;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.giant-text-about {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(4rem, 9vw, 12rem);
+    line-height: 1.1;
+    /* Increased line gap from 0.85 */
+    color: var(--text-white);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+}
+
+.text-red {
+    color: var(--primary-red);
+}
+
+.about-description p {
+    max-width: 400px;
+    font-size: 0.8rem;
+    color: #ccc;
+    line-height: 1.5;
+    margin-bottom: 3rem;
+}
+
+.about-footer-info {
+    font-size: 0.8rem;
+    color: var(--text-grey);
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+/* Right Column: Image */
+.about-image-col {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    justify-content: flex-end;
+    /* Align right */
+    align-items: center;
+    position: relative;
+}
+
+.image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.red-circle {
+    position: absolute;
+    width: 50vh;
+    height: 50vh;
+    background-color: var(--primary-red);
+    border-radius: 50%;
+    z-index: 1;
+    /* Move slightly to right or center behind head */
+    right: 18%;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.profile-image {
+    position: relative;
+    z-index: 2;
+    height: 85vh;
+    /* Large portrait */
+    width: auto;
+    object-fit: contain;
+    /* Adjust position to overlap circle correctly */
+    transform: translateX(-10%);
+}
+
+/* Responsive About */
+@media (max-width: 900px) {
+    .about-content {
+        flex-direction: column-reverse;
+        justify-content: center;
+    }
+
+    .about-image-col {
+        height: 50vh;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .red-circle {
+        width: 30vh;
+        height: 30vh;
+        right: auto;
+    }
+
+    .profile-image {
+        height: 100%;
+        transform: none;
+    }
+
+    .about-text-col {
+        text-align: center;
+        align-items: center;
+        padding-top: 2rem;
+    }
+
+    .about-description p {
+        text-align: center;
     }
 }
