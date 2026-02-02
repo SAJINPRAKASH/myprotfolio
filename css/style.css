@@ -264,7 +264,7 @@ section {
     display: flex;
     flex-direction: column;
     height: 100vh;
-    padding: 2rem 3rem;
+    padding: 2rem 3rem 0;
 }
 
 .about-content {
@@ -273,7 +273,9 @@ section {
     align-items: center;
     justify-content: space-between;
     width: 100%;
-    margin-top: 1rem;
+    margin: 0;
+    padding: 0 !important;
+    /* Remove all padding/margin to let image touch edges */
 }
 
 /* Left Column: Text */
@@ -283,6 +285,8 @@ section {
     display: flex;
     flex-direction: column;
     justify-content: center;
+    padding: 3rem;
+    /* Add padding here instead */
 }
 
 .giant-text-about {
@@ -325,16 +329,16 @@ section {
     justify-content: flex-end;
     /* Align right */
     align-items: center;
-    position: relative;
+    /* position: relative; Removed to allow absolute child to anchor to section */
 }
 
 .image-wrapper {
-    position: relative;
+    /* position: relative; Removed to allow absolute child to anchor to section */
     width: 100%;
     height: 100%;
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-end;
 }
 
 .red-circle {
@@ -345,20 +349,23 @@ section {
     border-radius: 50%;
     z-index: 1;
     /* Move slightly to right or center behind head */
-    right: 26%;
+    right: 16%;
     top: 50%;
     transform: translateY(-50%);
 }
 
 .profile-image {
-    position: relative;
+    position: absolute;
+    bottom: 0;
+    right: 11%;
+    /* Aligned relative to the red circle or section */
     z-index: 2;
     height: 85vh;
-    /* Large portrait */
     width: auto;
     object-fit: contain;
-    /* Adjust position to overlap circle correctly */
-    transform: translateX(-10%);
+    /* Remove translate since we position with right/bottom */
+    /* transform: translateX(-10%); */
+    display: block;
 }
 
 /* Responsive About */
