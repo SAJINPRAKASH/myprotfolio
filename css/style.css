@@ -6,6 +6,10 @@
     --bg-black: #050505;
 }
 
+.text-red {
+    color: var(--primary-red);
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -14,12 +18,17 @@
     /* Optional custom cursor logic could go here */
 }
 
+html {
+    overflow-x: hidden;
+    width: 100%;
+}
+
 body {
     font-family: 'Inter', sans-serif;
     background-color: var(--bg-black);
     color: var(--text-white);
     min-height: 100vh;
-    width: 100vw;
+    width: 100%;
     overflow-x: hidden;
     overflow-y: auto;
     /* Enable vertical scrolling */
@@ -139,8 +148,17 @@ section {
 
 .links a:hover {
     color: var(--primary-red);
-    /* Change color on hover */
 }
+
+.fixed-top {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+
 
 /* Hero Specifics */
 .hero-section {
@@ -164,6 +182,10 @@ section {
     margin-top: auto;
 }
 
+.mobile-break {
+    display: none;
+}
+
 /* The Huge Text */
 .giant-text {
     font-family: 'Anton', sans-serif;
@@ -184,6 +206,7 @@ section {
     /* Ensure it spans if needed, though absolute handles position */
     pointer-events: none;
     /* Ensure it doesn't block clicks */
+    margin-top: -150px;
 }
 
 /* Model Image Container */
@@ -225,19 +248,66 @@ section {
 }
 
 /* Responsive adjustments */
-@media (max-width: 768px) {
+/* Responsive adjustments */
+@media (max-width: 767px) {
+
+    /* Fix Header Date Alignment */
+    .top-bar {
+        padding: 1rem 1.5rem;
+        /* Reduce padding */
+    }
+
+    .meta-text {
+        font-size: 0.7rem;
+        /* Reduce font size */
+    }
+
+    /* Ensure Date is inside */
+    #current-date {
+        text-align: right;
+        margin-right: 100px;
+        /* Force extra space from edge */
+        display: block;
+    }
+
+    .mobile-break {
+        display: inline;
+    }
+
     .giant-text {
-        font-size: 25vw;
+        font-size: 38vw;
+        /* Large enought to fill width */
+        line-height: 0.85;
+        white-space: normal;
+        /* Allow wrapping */
+        top: 45%;
+        /* Adjust centering */
     }
 
     .model-container {
-        height: 50vh;
+        height: 70vh;
+        /* Taller on mobile as requested */
     }
 
     .bottom-bar {
         flex-direction: column;
         align-items: flex-start;
-        gap: 1rem;
+        gap: 1.5rem;
+    }
+
+    .right-info {
+        text-align: left;
+        margin-left: 0;
+    }
+
+    .links {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .links a {
+        margin-right: 0;
     }
 }
 
@@ -305,6 +375,16 @@ section {
     color: var(--primary-red);
 }
 
+.about-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--text-white);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 2rem;
+}
+
 .about-description p {
     max-width: 400px;
     font-size: 0.8rem;
@@ -368,37 +448,618 @@ section {
     display: block;
 }
 
-/* Responsive About */
-@media (max-width: 900px) {
+@media (max-width: 767px) {
     .about-content {
-        flex-direction: column-reverse;
-        justify-content: center;
+        flex-direction: column;
+        justify-content: flex-start;
+        padding-top: 2rem !important;
+        /* Add space at top */
     }
 
+    /* Unwrap the text column to reorder children */
+    .about-text-col {
+        display: contents;
+    }
+
+    /* 1. Header Top */
+    .giant-text-about {
+        order: 1;
+        text-align: left;
+        padding: 0 2rem;
+        margin-bottom: 0;
+        z-index: 10;
+        width: 100%;
+    }
+
+    .giant-text-about br {
+        display: none;
+    }
+
+    .giant-text-about .small-hello {
+        font-size: 2rem;
+        display: block;
+        margin-bottom: -10px;
+        /* Aggressive pull */
+        color: var(--text-white);
+        line-height: 1;
+    }
+
+    .giant-text-about .name-part {
+        font-size: 5rem;
+        line-height: 0.7;
+        /* Extremely tight */
+        display: block;
+        margin-top: 25px;
+        /* Aggressive pull */
+    }
+
+    /* Subtitle Styles Mobile */
+    .about-subtitle {
+        order: 1;
+        /* Keep with header */
+        text-align: left;
+        padding: 0 2rem;
+        margin-top: 20px;
+        margin-bottom: 0;
+        z-index: 10;
+        width: 100%;
+        font-family: 'Inter', sans-serif;
+        font-weight: 700;
+        font-size: 1rem;
+        color: var(--text-white);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+    }
+
+    .about-subtitle .text-red {
+        color: var(--primary-red);
+    }
+
+    /* 2. Image Middle */
     .about-image-col {
-        height: 50vh;
+        order: 2;
+        height: 60vh;
         width: 100%;
         justify-content: center;
+        align-items: flex-end;
+        /* Touch bottom */
+        margin-top: 0;
+        position: relative;
     }
 
     .red-circle {
-        width: 30vh;
-        height: 30vh;
+        width: 35vh;
+        /* Reduced size */
+        height: 35vh;
         right: auto;
+        left: 50%;
+        top: 60%;
+        /* Push down */
+        transform: translate(-50%, -50%);
     }
 
     .profile-image {
+        position: absolute;
+        bottom: 0;
+        /* Touch bottom confirmed */
+        left: 50%;
+        transform: translateX(-50%);
+        right: auto;
         height: 100%;
-        transform: none;
+        width: auto;
+        margin: 0;
     }
 
-    .about-text-col {
-        text-align: center;
-        align-items: center;
-        padding-top: 2rem;
+    /* 3. Description Bottom */
+    .about-description {
+        order: 3;
+        padding: 0 2rem;
+        margin-top: -4rem;
+        /* Overlap image bottom */
+        z-index: 20;
+        text-align: left;
+        /* Or center? Reference looks left/center */
+        width: 100%;
     }
 
     .about-description p {
-        text-align: center;
+        text-align: left;
+        text-transform: uppercase;
+        font-weight: 600;
+        font-size: 1rem;
+        line-height: 1.4;
+        letter-spacing: 0.05em;
+    }
+
+    /* Hide footer info on mobile if not in reference, or move to bottom order 4 */
+    .about-footer-info {
+        display: none;
+    }
+
+    /* --- Education Mobile --- */
+    .education-content {
+        flex-direction: column;
+    }
+
+    .education-text-col {
+        display: contents;
+        /* Unwrap to reorder */
+    }
+
+    /* 1. Image Top */
+    /* 1. Image Top */
+    .education-image-col {
+        order: 1;
+        height: 50vh;
+        width: 100%;
+        justify-content: center;
+        align-items: center;
+        padding-top: 2rem;
+        position: relative;
+        /* Create stacking context */
+        z-index: 10;
+        display: flex;
+    }
+
+    .red-circle-left {
+        width: 36vh;
+        /* Specific 36vh as requested */
+        height: 36vh;
+        left: 50%;
+        top: 35%;
+        /* Keep behind head */
+        transform: translate(-50%, -50%);
+        z-index: 1;
+        /* Lowest */
+        position: absolute;
+    }
+
+    .edu-profile-image {
+        position: relative;
+        left: auto;
+        bottom: auto;
+        height: 100%;
+        width: auto;
+        margin: 0 auto;
+        z-index: 5;
+        /* Definitely on top */
+        display: block;
+    }
+
+    /* 2. Header Middle */
+    .giant-text-education {
+        order: 2;
+        text-align: left;
+        padding: 0 2rem;
+        width: 100%;
+        margin-bottom: 2rem;
+        position: relative;
+        transform: none;
+        left: auto;
+        top: auto;
+    }
+
+    .giant-text-education br {
+        display: none;
+    }
+
+    .edu-my {
+        font-size: 3rem;
+        display: block;
+        line-height: 1;
+        margin-bottom: 0;
+    }
+
+    .edu-title {
+        font-size: 4rem;
+        /* Reduced from giant desktop size */
+        display: block;
+        line-height: 0.9;
+        margin-top: 5px;
+        /* 5px gap as requested */
+    }
+
+    /* 3. List Bottom */
+    .education-list {
+        order: 3;
+        padding: 0 2rem;
+        width: 100%;
+    }
+
+    /* 4. Social Icons */
+    .edu-footer-info {
+        order: 4;
+        display: flex;
+        gap: 1rem;
+        padding: 2rem;
+        width: 100%;
+    }
+
+    .social-icon {
+        width: 40px;
+        height: 40px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: var(--text-white);
+        transition: all 0.3s ease;
+    }
+
+    .social-icon:hover {
+        background-color: var(--primary-red);
+        border-color: var(--primary-red);
+    }
+
+    /* --- Background Fix --- */
+    .background-layer img {
+        height: 100dvh;
+        object-fit: cover;
+    }
+}
+
+/* --- Education Section Styles --- */
+
+.education-section {
+    justify-content: center;
+    background-color: var(--bg-black);
+    position: relative;
+    z-index: 20;
+}
+
+.education-content {
+    display: flex;
+    flex: 1;
+    /* align-items: center; Removed to allow stretch */
+    justify-content: space-between;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+
+/* Left Column: Image */
+.education-image-col {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    justify-content: flex-start;
+    /* Align left */
+    align-items: flex-end;
+    /* Align bottom to match design */
+    /* position: relative; Removed to allow absolute anchoring to section */
+}
+
+.edu-image-wrapper {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    /* position: relative; Removed for absolute anchoring if needed, but left side works differently usually. 
+       Let's keep it consistent. */
+}
+
+.red-circle-left {
+    position: absolute;
+    width: 70vh;
+    height: 70vh;
+    background-color: var(--primary-red);
+    border-radius: 50%;
+    z-index: 1;
+    left: 10%;
+    /* Position on left */
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.edu-profile-image {
+    position: absolute;
+    bottom: 0;
+    left: 5%;
+    z-index: 2;
+    height: 85vh;
+    width: auto;
+    object-fit: contain;
+}
+
+/* Right Column: Text */
+.education-text-col {
+    flex: 1;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 3rem;
+    padding-left: 5rem;
+    /* Extra spacing from center */
+}
+
+.giant-text-education {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(4rem, 8vw, 10rem);
+    line-height: calc(1em + 5px);
+    color: var(--text-white);
+    text-transform: uppercase;
+    margin-bottom: 4rem;
+}
+
+.education-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-bottom: 4rem;
+    max-width: 600px;
+}
+
+.edu-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.edu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-white);
+}
+
+.edu-desc {
+    font-size: 0.8rem;
+    color: #ccc;
+    line-height: 1.4;
+}
+
+.edu-footer-info {
+    font-size: 0.8rem;
+    color: var(--text-grey);
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.edu-footer-info a {
+    color: var(--text-grey);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.edu-footer-info a:hover {
+    color: var(--primary-red);
+}
+
+/* Responsive Education */
+@media (max-width: 767px) {
+    .education-content {
+        flex-direction: column;
+        justify-content: flex-start;
+    }
+
+    .education-image-col {
+        height: 50vh;
+        width: 100%;
+        justify-content: center;
+        order: 1;
+        /* Image Top */
+        align-items: flex-end;
+    }
+
+    .edu-image-wrapper {
+        align-items: flex-end;
+        justify-content: center;
+    }
+
+    .education-text-col {
+        padding: 0;
+        /* Remove padding here, handle in children */
+        text-align: left;
+        align-items: flex-start;
+        order: 2;
+        /* Text Bottom */
+    }
+
+    .red-circle-left {
+        width: 40vh;
+        height: 40vh;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    .edu-profile-image {
+        position: relative;
+        left: auto;
+        bottom: auto;
+        height: 100%;
+        width: auto;
+        margin: 0 auto;
+    }
+
+    /* 2. Header Middle */
+    .giant-text-education {
+        order: 2;
+        text-align: left;
+        padding: 0 2rem;
+        width: 100%;
+        margin-bottom: 2rem;
+        position: relative;
+        transform: none;
+        left: auto;
+        top: auto;
+    }
+
+    .edu-my {
+        font-size: 2rem;
+        /* Reduced size */
+        display: block;
+        line-height: 1;
+        font-weight: 700;
+    }
+
+    .edu-title {
+        font-size: 4rem;
+        /* Reduced from giant desktop size */
+        display: block;
+        line-height: 0.9;
+    }
+
+    /* 3. List Bottom */
+    .education-list {
+        order: 3;
+        padding: 0 2rem;
+        width: 100%;
+        text-align: left;
+        align-self: flex-start;
+    }
+
+    /* 4. Social Icons */
+    .edu-footer-info {
+        order: 4;
+        display: flex;
+        justify-content: flex-start;
+        /* Left align */
+        gap: 1rem;
+        padding: 0 2rem;
+        /* Match padding */
+        width: 100%;
+        margin-bottom: 2rem;
+    }
+}
+
+/* --- Scroll Progress Indicator --- */
+.progress-wrap {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    height: 50px;
+    width: 50px;
+    cursor: pointer;
+    display: block;
+    border-radius: 50px;
+    z-index: 100;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: all 200ms linear;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(5, 5, 5, 0.8);
+    /* Semi-transparent black bg */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.progress-wrap.active-progress {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.progress-circle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.progress-path-bg {
+    stroke: rgba(255, 255, 255, 0.1);
+    stroke-width: 4;
+    fill: none;
+}
+
+.progress-path {
+    stroke: var(--primary-red);
+    stroke-width: 4;
+    fill: none;
+    transition: stroke-dashoffset 10ms linear;
+    /* Calculated in JS */
+    stroke-dasharray: 307.919;
+    stroke-dashoffset: 307.919;
+}
+
+.progress-text {
+    position: relative;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-white);
+    z-index: 101;
+}
+
+/* Tablet Layout Adjustments (Mini Desktop) */
+@media (min-width: 768px) and (max-width: 1024px) {
+
+    /* Scale down giant text */
+    .giant-text-about,
+    .giant-text-education {
+        font-size: clamp(3rem, 6vw, 8rem);
+    }
+
+    /* Reduce padding */
+    .about-text-col,
+    .education-text-col {
+        padding: 0 1rem;
+    }
+
+    /* Adjust about image positioning */
+    .about-image-col .red-circle {
+        width: 45vh;
+        height: 45vh;
+        right: 15%;
+    }
+
+    .about-image-col .profile-image {
+        right: 8%;
+        height: 70vh;
+    }
+
+    /* Adjust education image positioning */
+    .education-image-col .red-circle-left {
+        width: 45vh;
+        height: 45vh;
+        left: 5%;
+    }
+
+    .education-image-col .edu-profile-image {
+        left: 0;
+        height: 70vh;
+    }
+
+    /* Fix Header/Footer Alignment */
+    .top-bar,
+    .bottom-bar {
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+}
+
+/* Intermediate Laptop Scaling (1024px - 1440px) */
+@media (min-width: 1025px) and (max-width: 1440px) {
+
+    .profile-image,
+    .edu-profile-image {
+        height: 75vh;
+        /* Reduce from 85vh */
+    }
+
+    .red-circle,
+    .red-circle-left {
+        width: 50vh;
+        height: 50vh;
+    }
+}
+
+/* Mobile Image Constraints (< 767px) */
+@media (max-width: 767px) {
+
+    .profile-image,
+    .edu-profile-image {
+        max-height: 50vh;
+        max-width: 90vw;
     }
 }
