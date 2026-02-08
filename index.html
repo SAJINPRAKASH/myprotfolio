@@ -136,14 +136,19 @@
                                 <span class="edu-school">Higher Secondary Education – Biology Science</span>
                                 <span class="edu-year">(2018 - 2020)</span>
                             </div>
-                            <p class="edu-desc">Completed higher secondary education in Biology Science at Chapparapadavu Higher Secondary School, Chapparapadavu, with core subjects including Biology, Physics, Chemistry, and Mathematics, emphasizing both theoretical knowledge and practical learning.</p>
+                            <p class="edu-desc">Completed higher secondary education in Biology Science at
+                                Chapparapadavu Higher Secondary School, Chapparapadavu, with core subjects including
+                                Biology, Physics, Chemistry, and Mathematics, emphasizing both theoretical knowledge and
+                                practical learning.</p>
                         </div>
                         <div class="edu-item">
                             <div class="edu-header">
                                 <span class="edu-school">Secondary School Education</span>
                                 <span class="edu-year">(2018)</span>
                             </div>
-                            <p class="edu-desc">Completed secondary school education at Chapparapadavu Higher Secondary School, Chapparapadavu, with a strong foundation in core subjects and overall academic development.</p>
+                            <p class="edu-desc">Completed secondary school education at Chapparapadavu Higher Secondary
+                                School, Chapparapadavu, with a strong foundation in core subjects and overall academic
+                                development.</p>
                         </div>
                     </div>
 
@@ -182,7 +187,87 @@
             </div>
         </section>
 
+
+
+        <!-- New Portfolio Section (Dynamic) -->
+        <section id="portfolio" class="portfolio-section">
+            <p class="section__text__p1">Browse My Recent</p>
+            <h1 class="title">Projects</h1>
+
+            <!-- Filter Buttons -->
+            <div class="filter-container">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="branding">Branding</button>
+                <button class="filter-btn" data-filter="web">Web</button>
+                <button class="filter-btn" data-filter="photoshop">Photoshop</button>
+                <button class="filter-btn" data-filter="illustrator">Illustrator</button>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="gallery-container" id="gallery-grid">
+                <!-- Project Cards will be injected here by JS -->
+            </div>
+
+            <!-- Load More Button -->
+            <div class="btn-container" style="margin-top: 2rem; display: none;" id="load-more-container">
+                <button class="btn btn-color-2" id="load-more-btn">Load More</button>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <p class="section__text__p1">Get in Touch</p>
+            <h1 class="title">Contact Me</h1>
+            <div class="contact-info-upper-container">
+                <!-- Email / Contact Form Card -->
+                <div class="contact-info-container contact-card" id="email-card">
+                    <div class="contact-header">
+                        <img src="./assets/email.png" alt="Email icon" class="icon contact-icon email-icon" />
+                        <p>sajinprakash989@gmail.com</p>
+                    </div>
+
+                    <!-- Expandable Form -->
+                    <div class="contact-form-wrapper">
+                        <form id="contact-form" onsubmit="event.preventDefault(); sendMail();">
+                            <input type="text" id="sender-name" placeholder="Your Name" required>
+                            <input type="email" id="sender-email" placeholder="Your Email" required>
+                            <input type="text" id="sender-subject" placeholder="Subject" required>
+                            <textarea id="sender-message" placeholder="Your Message" rows="4" required></textarea>
+                            <button type="submit" class="btn btn-color-1">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- LinkedIn Card -->
+                <div class="contact-info-container contact-card"
+                    onclick="window.open('https://www.linkedin.com/in/sajin-prakash-33b79b25b', '_blank')">
+                    <img src="./assets/linkedin.png" alt="LinkedIn icon" class="icon contact-icon" />
+                    <p>LinkedIn</p>
+                </div>
+            </div>
+        </section>
+
     </main>
+
+    <!-- Project Details Modal -->
+    <div id="project-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-body">
+                <div class="modal-img-container">
+                    <img id="modal-image" src="" alt="Project Image">
+                </div>
+                <div class="modal-info">
+                    <h2 id="modal-title">Project Title</h2>
+                    <span id="modal-category" class="badge">Category</span>
+                    <p id="modal-description">Project description goes here...</p>
+                    <div id="modal-gallery" class="modal-gallery-grid">
+                        <!-- Additional project images -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Scroll Progress Indicator -->
     <div class="progress-wrap">
